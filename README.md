@@ -145,9 +145,10 @@ Ushbu proyekt o'quv maqsadiga mos. Production-da qo'llanish uchun:
 MIT Litsenziyasi
 
 ## 👨‍💻 Muallif
+Sanjarbek Otabekov
 
-Modern PHP Loyihasi - 2024
+Modern PHP Loyihasi - 2026
 
 ---
 
-**Bahot omad!** 🎉
+**Barchaga omad!** 🎉
