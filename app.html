@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vazifalar Boshqaruvi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .form-section {
+            padding: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .tasks-section {
+            padding: 30px;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-group select {
+            flex: 1;
+        }
+        
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .task-item {
+            border-left: 4px solid #667eea;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .task-item:hover {
+            background: #f0f0f0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-item.completed {
+            opacity: 0.6;
+            border-left-color: #4caf50;
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .task-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: #333;
+        }
+        
+        .task-priority {
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .priority-high {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .priority-normal {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .priority-low {
+            background: #f3e5f5;
+            color: #6a1b9a;
+        }
+        
+        .task-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .task-status {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .status-select {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-small {
+            padding: 5px 12px;
+            font-size: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .btn-delete {
+            background: #f44336;
+        }
+        
+        .btn-small:hover {
+            opacity: 0.8;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+        }
+        
+        .empty-state p {
+            font-size: 18px;
+        }
+        
+        .timestamp {
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✓ Vazifalar Boshqaruvi</h1>
+            <p>Yangi zamonaviy PHP loyihasi</p>
+        </header>
+        
+        <div class="form-section">
+            <h2 style="margin-bottom: 20px; color: #333;">Yangi Vazifa Qo'shish</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="title">Sarlavha *</label>
+                    <input type="text" id="title" placeholder="Vazifa sarlavhasini kiriting..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Tavsifi</label>
+                    <textarea id="description" placeholder="Vazifaning ta'rifini kiriting..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority">Muhimligi</label>
+                    <select id="priority">
+                        <option value="low">Kam</option>
+                        <option value="normal" selected>Odiy</option>
+                        <option value="high">Yuqori</option>
+                    </select>
+                </div>
+                
+                <button type="submit">Vazifa Qo'shish</button>
+            </form>
+        </div>
+        
+        <div class="tasks-section">
+            <h2 style="margin-bottom: 20px; color: #333;">Vazifalar Ro'yxati</h2>
+            
+            <div class="filter-group">
+                <select id="filterStatus">
+                    <option value="">Barcha vazifalar</option>
+                    <option value="pending">Kutayotgan</option>
+                    <option value="completed">Bajarilgan</option>
+                </select>
+            </div>
+            
+            <div class="task-list" id="taskList">
+                <div class="empty-state">
+                    <p>Hali vazifa yo'q</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = './index.php/api';
+        
+        // Vazifalarni olish
+        async function loadTasks(status = '') {
+            try {
+                const url = status ? `${API_BASE}/tasks?status=${status}` : `${API_BASE}/tasks`;
+                const response = await fetch(url);
+                const tasks = await response.json();
+                renderTasks(tasks || []);
+            } catch (error) {
+                console.error('Xato:', error);
+            }
+        }
+        
+        // Vazifalarni ko'rsatish
+        function renderTasks(tasks) {
+            const taskList = document.getElementById('taskList');
+            
+            if (tasks.length === 0) {
+                taskList.innerHTML = '<div class="empty-state"><p>Hali vazifa yo\'q</p></div>';
+                return;
+            }
+            
+            taskList.innerHTML = tasks.map(task => `
+                <div class="task-item ${task.status === 'completed' ? 'completed' : ''}">
+                    <div class="task-header">
+                        <div class="task-title">${escapeHtml(task.title)}</div>
+                        <span class="task-priority priority-${task.priority}">${task.priority.toUpperCase()}</span>
+                    </div>
+                    ${task.description ? `<div class="task-description">${escapeHtml(task.description)}</div>` : ''}
+                    <div class="task-status">
+                        <select class="status-select" onchange="updateTaskStatus(${task.id}, this.value)">
+                            <option value="pending" ${task.status === 'pending' ? 'selected' : ''}>Kutayotgan</option>
+                            <option value="completed" ${task.status === 'completed' ? 'selected' : ''}>Bajarilgan</option>
+                        </select>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-small" onclick="editTask(${task.id})">Tahrirlash</button>
+                        <button class="btn-small btn-delete" onclick="deleteTask(${task.id})">O'chirish</button>
+                    </div>
+                    <div class="timestamp">Yaratilgan: ${new Date(task.created_at).toLocaleString('uz-UZ')}</div>
+                </div>
+            `).join('');
+        }
+        
+        // Yangi vazifa qo'shish
+        document.getElementById('taskForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('title').value;
+            const description = document.getElementById('description').value;
+            const priority = document.getElementById('priority').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/tasks`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, description, priority })
+                });
+                
+                if (response.ok) {
+                    document.getElementById('taskForm').reset();
+                    loadTasks();
+                }
+            } catch (error) {
+                console.error('Xato:', error);
+                alert('Vazifa qo\'shishda xato!');
+            }
+        });
+        
+        // Vazifa statusini yangilash
+        async function updateTaskStatus(id, status) {
+            try {
+                const response = await fetch(`${API_BASE}/tasks/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                
+                if (response.ok) {
+                    loadTasks(document.getElementById('filterStatus').value);
+                }
+            } catch (error) {
+                console.error('Xato:', error);
+                alert('Statusni yangilashda xato!');
+            }
+        }
+        
+        // Vazifani o'chirish
+        async function deleteTask(id) {
+            if (!confirm('Vazifani o\'chirilsimi?')) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/tasks/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    loadTasks(document.getElementById('filterStatus').value);
+                }
+            } catch (error) {
+                console.error('Xato:', error);
+                alert('Vazifani o\'chirishda xato!');
+            }
+        }
+        
+        // Tahrirlash funksiyasi
+        function editTask(id) {
+            alert('Tahrirlash funksiyasi takomillashtirilmoqda');
+        }
+        
+        // Maxsus belgilarni qo'llash
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+        
+        // Filter o'zgarganda
+        document.getElementById('filterStatus').addEventListener('change', (e) => {
+            loadTasks(e.target.value);
+        });
+        
+        // Ilovani yuklash
+        loadTasks();
+    </script>
+</body>
+</html>

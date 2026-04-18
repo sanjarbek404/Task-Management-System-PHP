@@ -1,0 +1,21 @@
+{
+    "name": "task-manager/modern-php-app",
+    "description": "Modern PHP mini project - Task Management System",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "PHP Developer",
+            "email": "dev@example.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {},
+    "autoload": {
+        "classmap": [
+            "./"
+        ]
+    }
+}
